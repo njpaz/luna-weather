@@ -33,13 +33,7 @@ export default function Index() {
   }, [devices])
 
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
+    <View>
       <Loading loading={loading} />
       <ul>{deviceList}</ul>
     </View>
