@@ -3,6 +3,7 @@ import { Device } from "@/constants/types";
 import { useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import "../global.css";
+import Card from "@/components/card";
 
 export default function Index() {
   const [devices, setDevices] = useState<Device[]>([]);
@@ -29,13 +30,15 @@ export default function Index() {
   }, []);
 
   const deviceList = useMemo(() => {
-    return devices.map(device => <li key={device.macAddress}>{device.address}</li>);
+    return devices.map(device => <Card key={device.macAddress} title={device.name} body={device.address} buttonText="Current Weather" />);
   }, [devices])
 
   return (
     <View>
       <Loading loading={loading} />
-      <ul>{deviceList}</ul>
+      <div className="mx-auto my-2">
+        {deviceList}
+      </div>
     </View>
   );
 }
