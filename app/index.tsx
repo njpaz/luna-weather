@@ -1,3 +1,4 @@
+import Loading from "@/components/loading";
 import { Device } from "@/constants/types";
 import { useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
@@ -39,6 +40,7 @@ export default function Index() {
         alignItems: "center",
       }}
     >
+      <Loading loading={loading} />
       <ul>{deviceList}</ul>
     </View>
   );
