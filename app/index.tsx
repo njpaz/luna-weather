@@ -1,6 +1,7 @@
 import { Device } from "@/constants/types";
 import { useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
+import "../global.css";
 
 export default function Index() {
   const [devices, setDevices] = useState<Device[]>([]);
