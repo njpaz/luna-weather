@@ -1,11 +1,16 @@
 import Loading from "@/components/loading";
 import { Device } from "@/constants/types";
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import "../global.css";
 import Card from "@/components/card";
+import { useNavigation } from "@react-navigation/native";
+import { DeviceContext } from "./_layout";
 
 export default function Index() {
+  const navigation = useNavigation();
+  const { setCurrentDevice } = useContext(DeviceContext);
+
   const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -30,8 +35,12 @@ export default function Index() {
   }, []);
 
   const deviceList = useMemo(() => {
-    return devices.map(device => <Card key={device.macAddress} title={device.name} body={device.address} buttonText="Current Weather" />);
-  }, [devices])
+    return devices.map(device => <Card key={device.macAddress} title={device.name} body={device.address} buttonText="Current Weather" onPress={() => {
+      setCurrentDevice(device);
+
+      return navigation.navigate('weather');
+    }} />);
+  }, [devices, setCurrentDevice]);
 
   return (
     <View>
