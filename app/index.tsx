@@ -1,5 +1,5 @@
 import Loading from "@/components/loading";
-import { Device, RootStackParamList } from "@/constants/types";
+import { AppContext, Device, RootStackParamList } from "@/constants/types";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import "../global.css";
@@ -10,7 +10,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 type Props = NativeStackScreenProps<RootStackParamList, 'index'>;
 
 export default function IndexScreen({ navigation }: Props) {
-  const { setCurrentDevice } = useContext(DeviceContext);
+  const { setCurrentDevice } = useContext(DeviceContext) as AppContext;
 
   const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(true);

@@ -23,6 +23,7 @@ type DeviceData = {
   baromabsin: number;
   tempinf: number;
   humidityin: number;
+  eventrainin: number;
   hourlyrainin: number;
   dailyrainin: number;
   monthlyrainin: number;
