@@ -1,9 +1,9 @@
-import Loading from "@/components/loading";
+import Loading from "@/components/Loading";
 import { AppContext, Device, RootStackParamList } from "@/constants/types";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import "../global.css";
-import Card from "@/components/card";
+import Card from "@/components/Card";
 import { DeviceContext } from "./_layout";
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 

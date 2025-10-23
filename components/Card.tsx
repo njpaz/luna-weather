@@ -13,7 +13,7 @@ export default function Card({ title, body, buttonText = "View", onPress }: { ti
       </div>
 
       <div className="w-full rounded px-3 pb-3 pt-1.5">
-        <Button onPress={onPress}>
+        <Button variant="tinted" onPress={onPress}>
           {buttonText}
         </Button>
       </div>
