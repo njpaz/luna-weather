@@ -1,41 +1,40 @@
 import Loading from "@/components/loading";
-import { Device } from "@/constants/types";
+import { Device, RootStackParamList } from "@/constants/types";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import "../global.css";
 import Card from "@/components/card";
-import { useNavigation } from "@react-navigation/native";
 import { DeviceContext } from "./_layout";
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-export default function Index() {
-  const navigation = useNavigation();
+type Props = NativeStackScreenProps<RootStackParamList, 'index'>;
+
+export default function IndexScreen({ navigation }: Props) {
   const { setCurrentDevice } = useContext(DeviceContext);
 
   const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/devices')
-      .then(response => {
-        if (response.ok) {
-          return response.json();
-        }
+    (async () => {
+      setLoading(true);
 
-        throw response;
-      })
-      .then(json => {
-        setDevices(json);
-      })
-      .catch(err => {
+      try {
+        const response = await fetch('http://localhost:5000/api/devices');
+        // @ts-ignore
+        const data: Device[] = await response.json();
+
+        setDevices(data);
+      } catch(err) {
         console.error(err);
-      })
-      .finally(() => {
+      } finally {
         setLoading(false);
-      });
+      }
+    })();
   }, []);
 
   const deviceList = useMemo(() => {
-    return devices.map(device => <Card key={device.macAddress} title={device.name} body={device.address} buttonText="Current Weather" onPress={() => {
+    return devices.map((device: Device) => <Card key={device.macAddress} title={device.name} body={device.address} buttonText="Current Weather" onPress={() => {
       setCurrentDevice(device);
 
       return navigation.navigate('weather');

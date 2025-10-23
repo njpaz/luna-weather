@@ -1,5 +1,7 @@
 import { useContext } from "react";
 import { DeviceContext } from "./_layout";
+import { RootStackParamList } from "@/constants/types";
+import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 function WeatherItem({ displayedData, title }: { displayedData: string, title?: string }) {
   return (
@@ -15,10 +17,14 @@ function WeatherItem({ displayedData, title }: { displayedData: string, title?: 
   );
 }
 
-export default function Weather() {
+type Props = NativeStackScreenProps<RootStackParamList, 'weather'>;
+
+export default function WeatherScreen({ navigation }: Props) {
   const { currentDevice } = useContext(DeviceContext);
+
+  if (!currentDevice) return navigation.navigate('index');
+
   const { lastData } = currentDevice;
-  console.log(currentDevice);
 
   return (
     <div className="p-2 text-gray-500 dark:text-gray-400 block h-screen bg-white dark:bg-gray-800">
