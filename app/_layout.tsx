@@ -1,12 +1,12 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import { createContext, Dispatch, SetStateAction, useState } from 'react';
-import { Device, RootStackParamList } from '@/constants/types';
+import { createContext, useState } from 'react';
+import { AppContext, Device, RootStackParamList } from '@/constants/types';
 import { createStackNavigator } from '@react-navigation/stack';
 import IndexScreen from './index';
 import WeatherScreen from './weather';
 
-export const DeviceContext = createContext<{ currentDevice: Device | undefined, setCurrentDevice: Dispatch<SetStateAction<Device | undefined>>} | null>(null);
+export const DeviceContext = createContext<AppContext | null>(null);
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
