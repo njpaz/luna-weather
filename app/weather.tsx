@@ -27,9 +27,9 @@ export default function WeatherScreen({ navigation }: Props) {
   const { lastData } = currentDevice;
 
   return (
-    <div className="p-2 text-gray-500 dark:text-gray-400 block h-screen bg-white dark:bg-gray-800">
+    <div className="p-2 block h-screen">
       <div className="grid grid-cols-1 gap-4 text-xl">
-        <div className="text-8xl m-auto">{lastData.tempf}°F</div>
+        <div className="text-8xl m-auto text-gray-900 dark:text-white my-2">{lastData.tempf}°F</div>
 
         <WeatherItem title="Feels Like" displayedData={`${lastData.feelsLike}°F`} />
         <WeatherItem title="Current Pressure" displayedData={`${lastData.baromabsin} inHg`} />

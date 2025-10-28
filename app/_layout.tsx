@@ -1,10 +1,11 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { createContext, useState } from 'react';
 import { AppContext, Device, RootStackParamList } from '@/constants/types';
 import { createStackNavigator } from '@react-navigation/stack';
 import IndexScreen from './index';
 import WeatherScreen from './weather';
+import { DarkTheme } from '@/theme/DarkTheme';
 
 export const DeviceContext = createContext<AppContext | null>(null);
 
