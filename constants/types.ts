@@ -47,5 +47,6 @@ export type AppContext = {
 
 export type RootStackParamList = {
   index: undefined;
-  weather: undefined;
+  Weather: undefined;
+  Settings: undefined;
 };

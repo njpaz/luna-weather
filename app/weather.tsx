@@ -17,7 +17,7 @@ function WeatherItem({ displayedData, title }: { displayedData: string, title?: 
   );
 }
 
-type Props = NativeStackScreenProps<RootStackParamList, 'weather'>;
+type Props = NativeStackScreenProps<RootStackParamList, 'Weather'>;
 
 export default function WeatherScreen({ navigation }: Props) {
   const { currentDevice } = useContext(DeviceContext) as AppContext;

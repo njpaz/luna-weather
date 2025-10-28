@@ -37,7 +37,7 @@ export default function IndexScreen({ navigation }: Props) {
     return devices.map((device: Device) => <Card key={device.macAddress} title={device.name} body={device.address} buttonText="Current Weather" onPress={() => {
       setCurrentDevice(device);
 
-      return navigation.navigate('weather');
+      return navigation.navigate('Weather');
     }} />);
   }, [devices, setCurrentDevice]);
 
