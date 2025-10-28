@@ -7,7 +7,7 @@ export default function Card({ title, body, buttonText = "View", onPress }: { ti
         <h6 className="font-bold md:text-lg lg:text-xl text-gray-900 dark:text-white">
           {title}
         </h6>
-        <p className="my-1 text-gray-500 dark:text-gray-400">
+        <p className="my-1 text-gray-500 dark:text-gray-300">
           {body}
         </p>
       </div>
