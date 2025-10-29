@@ -34,20 +34,19 @@ export default function RootLayout() {
     <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
       <DeviceContext value={{ currentDevice, setCurrentDevice }}>
         <RootStack.Navigator>
-          <RootStack.Group screenOptions={({ navigation }) => ({
-            headerRight: () => (
-              <Button icon="cog" textColor={isDark ? "white" : "black"} onPress={() => navigation.navigate('Settings')}>Settings</Button>
-            ),
-          })}>
-            <RootStack.Screen
-              name="index"
-              options={{ title: "Luna Weather" }}
-              component={IndexScreen}
-            />
-            {/* @ts-ignore */}
-            <RootStack.Screen name="Weather" options={{ title: "Latest Observations" }} component={WeatherScreen} />
-            <RootStack.Screen name="Settings" options={{ headerRight: undefined }} component={SettingsScreen} />
-          </RootStack.Group>
+          <RootStack.Screen
+            name="index"
+            options={ ({ navigation }) => ({
+              title: "Luna Weather",
+              headerRight: () => (
+                <Button icon="cog" textColor={isDark ? "white" : "black"} onPress={() => navigation.navigate('Settings')}>Settings</Button>
+              ),
+            })}
+            component={IndexScreen}
+          />
+          {/* @ts-ignore */}
+          <RootStack.Screen name="Weather" options={{ title: "Latest Observations" }} component={WeatherScreen} />
+          <RootStack.Screen name="Settings" component={SettingsScreen} />
         </RootStack.Navigator>
       </DeviceContext>
     </ThemeProvider>
