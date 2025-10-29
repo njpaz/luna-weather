@@ -32,7 +32,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
-      <DeviceContext value={{ currentDevice, setCurrentDevice }}>
+      <DeviceContext.Provider value={{ currentDevice, setCurrentDevice }}>
         <RootStack.Navigator>
           <RootStack.Screen
             name="index"
@@ -48,7 +48,7 @@ export default function RootLayout() {
           <RootStack.Screen name="Weather" options={{ title: "Latest Observations" }} component={WeatherScreen} />
           <RootStack.Screen name="Settings" component={SettingsScreen} />
         </RootStack.Navigator>
-      </DeviceContext>
+      </DeviceContext.Provider>
     </ThemeProvider>
   );
 }
