@@ -50,3 +50,16 @@ export type RootStackParamList = {
   Weather: undefined;
   Settings: undefined;
 };
+
+export enum TemperatureEnum {
+  F = 'F',
+  C = 'C'
+};
+
+export type SettingsType = {
+  temperature: TemperatureEnum;
+  setTemperature: Dispatch<SetStateAction<TemperatureEnum>>;
+};
+
+export type DataType = { label: string; value: any };
+export type OnSelectType = Dispatch<SetStateAction<any>>;
