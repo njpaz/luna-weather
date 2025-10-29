@@ -1,6 +1,9 @@
-import { Button } from '@react-navigation/elements';
+import { useColorScheme } from "@/hooks/use-color-scheme";
+import { Button } from "react-native-paper";
 
 export default function Card({ title, body, buttonText = "View", onPress }: { title: string, body: string, buttonText?: string, onPress?: () => void }) {
+  const colorScheme = useColorScheme();
+
   return (
     <div className="w-full max-w-xs overflow-hidden rounded-lg bg-white dark:bg-gray-800">
       <div className="h-max w-full rounded px-3 py-2">
@@ -13,7 +16,7 @@ export default function Card({ title, body, buttonText = "View", onPress }: { ti
       </div>
 
       <div className="w-full rounded px-3 pb-3 pt-1.5">
-        <Button variant="tinted" onPress={onPress}>
+        <Button textColor={colorScheme === "dark" ? "white" : "black"} onPress={onPress}>
           {buttonText}
         </Button>
       </div>
