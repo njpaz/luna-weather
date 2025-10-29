@@ -1,8 +1,8 @@
 import RadioButtonGroup from "@/components/RadioButtonGroup";
-import { DataType, OnSelectType, SettingsType, TemperatureEnum } from "@/constants/types";
-import { SettingsContext } from "@/utils/SettingsContext";
+import { DataType, OnSelectType, TemperatureEnum } from "@/constants/types";
+import { getItem, setItem } from "@/utils/AsyncStorage";
 import { Text } from "@react-navigation/elements";
-import { Dispatch, SetStateAction, useContext, useState } from "react";
+import { Dispatch, SetStateAction, useCallback, useEffect, useState } from "react";
 import { Modal, Pressable, View } from "react-native";
 
 function SettingsModal({ modalVisible, setModalVisible, title, data, selected, onSelect }: { modalVisible: boolean, setModalVisible: Dispatch<SetStateAction<boolean>>, title: string, data: DataType[], selected: any, onSelect: OnSelectType }) {
@@ -34,8 +34,21 @@ function SettingsModal({ modalVisible, setModalVisible, title, data, selected, o
 }
 
 export default function SettingsScreen() {
-  const { temperature, setTemperature } = useContext(SettingsContext) as SettingsType;
+  const [temperature, setTemperature] = useState(TemperatureEnum.F);
   const [modalVisible, setModalVisible] = useState(false);
+
+  const handleTemperature = useCallback(async (temperature: TemperatureEnum) => {
+    await setItem('temperature', temperature);
+
+    setTemperature(temperature);
+  }, [setTemperature, setItem]);
+
+  useEffect(() => {
+    (async () => {
+      const storedTemperature = await getItem('temperature');
+      setTemperature(storedTemperature);
+    })();
+  }, []);
 
   const tempData = [
     { label: 'F', value: TemperatureEnum.F },
@@ -50,7 +63,7 @@ export default function SettingsScreen() {
         title="Temperature"
         data={tempData}
         selected={temperature}
-        onSelect={setTemperature}
+        onSelect={handleTemperature}
       />
       <Pressable className="px-3 py-2 border-b dark:border-white" onPress={() => setModalVisible(true)}>
         <h2 className="font-bold md:text-lg lg:text-xl">Temperature</h2>
